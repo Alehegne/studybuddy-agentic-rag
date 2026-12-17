@@ -1,0 +1,24 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data and local vector databases
+data/raw/*
+data/processed/*
+*.sqlite
+*.db
+qdrant_storage/
+
+# Logs and generated artifacts
+*.log
+outputs/
