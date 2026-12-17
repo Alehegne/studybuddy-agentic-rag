@@ -1,3 +1,4 @@
+
 from langgraph.graph import StateGraph, START, END
 
 from studybuddy.graph.state import StudyBuddyState
@@ -5,23 +6,47 @@ from studybuddy.graph.routing import (
     route_after_analysis,
     route_after_evaluation,
 )
-from studybuddy.graph.analysis import create_query_analysis_node
 
 
-def build_studybuddy_graph(llm):
+def analyze_query(state: StudyBuddyState):
+    # TODO: Implement Gemini query analysis.
+    return {}
 
+
+def retrieve(state: StudyBuddyState):
+    # TODO: Implement Qdrant retrieval.
+    return {}
+
+
+def evaluate_retrieval(state: StudyBuddyState):
+    # TODO: Implement Gemini evidence evaluation.
+    return {}
+
+
+def rewrite_query(state: StudyBuddyState):
+    # TODO: Implement query reformulation.
+    return {}
+
+
+def generate_answer(state: StudyBuddyState):
+    # TODO: Implement grounded answer generation.
+    return {}
+
+
+def direct_answer(state: StudyBuddyState):
+    # TODO: Implement direct response generation.
+    return {}
+
+
+def build_studybuddy_graph(llm=None):
     graph = StateGraph(StudyBuddyState)
 
-    analyze_query = create_query_analysis_node(llm)
-
     graph.add_node("analyze_query", analyze_query)
-
-    # Remaining nodes are still placeholders.
-    graph.add_node("retrieve", lambda state: {})
-    graph.add_node("evaluate_retrieval", lambda state: {})
-    graph.add_node("rewrite_query", lambda state: {})
-    graph.add_node("generate_answer", lambda state: {})
-    graph.add_node("direct_answer", lambda state: {})
+    graph.add_node("retrieve", retrieve)
+    graph.add_node("evaluate_retrieval", evaluate_retrieval)
+    graph.add_node("rewrite_query", rewrite_query)
+    graph.add_node("generate_answer", generate_answer)
+    graph.add_node("direct_answer", direct_answer)
 
     graph.add_edge(START, "analyze_query")
 
