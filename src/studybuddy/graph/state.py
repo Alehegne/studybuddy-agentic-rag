@@ -1,5 +1,5 @@
 
-from typing import Annotated, Literal, TypedDict,Any
+from typing import Annotated, Literal, TypedDict
 
 from langchain_core.documents import Document
 from langchain_core.messages import AnyMessage
@@ -42,14 +42,12 @@ class StudyBuddyState(TypedDict, total=False):
     # Retrieved evidence
     retrieved_documents: list[Document]
     retrieval_attempts: int
-    retrieval_trace: list[dict[str, Any]]
 
     # Retrieval evaluation
     retrieval_sufficient: bool
     retrieval_confidence: float
     retrieval_reason: str
     missing_information: list[str]
-    
 
     # Final response
     answer: str
